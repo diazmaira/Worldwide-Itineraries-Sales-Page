@@ -356,56 +356,46 @@ body.wwi-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .wwi-overlay, .wwi-drawer, .wwi-toast { transition: none; } }
 
-/* Homepage itinerary cards: small illustrated travel postcards. One shared structure (photo collage, info, landscape strip);
-   the accent (--acc) drives the border, label, arrow and the illustration. */
+/* Homepage itinerary cards: flat, minimal. One shared structure (photo collage, title and labels on cream, solid-colour footer);
+   the itinerary colour (--acc) is the only thing that changes between cards. */
 .it-list { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 22px; margin: clamp(28px, 5vw, 44px) 0 0; }
-/* Itinerary card: cream, no coloured border, soft shadow. On phones each card is ~68% of the viewport height. */
-.it-card { --card-bg: #FBF5EA; --stone: #9A7257; --ink: #19463E; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.it-card { --card-bg: #FBF5EA; --pad: 20px; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .it-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(23, 63, 58, .17); }
 .it-card:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-/* Collage: one large photo over three smaller ones; photos keep their proportions (cover crop only). */
+/* Collage: one large photo over three smaller ones, square 1px seams, straight bottom edge. */
 .pc { display: grid; grid-template-rows: auto auto; gap: 1px; padding: 8px 8px 0; }
 .pc-main, .pc-row > div { position: relative; overflow: hidden; border-radius: 0; background: color-mix(in srgb, var(--acc) 22%, #fff); }
-/* One unified photo block: round only the four outer corners; square, 1px seams inside. */
 .pc-main { aspect-ratio: 2.46 / 1; border-radius: 18px 18px 0 0; }
-.pc-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; min-height: 0; }
+.pc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; min-height: 0; }
 .pc-row > div { aspect-ratio: 1 / 1; }
-.pc-row::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: 18px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 18' preserveAspectRatio='none'%3E%3Cpath fill='%23FBF5EA' d='M0 11 C70 2 130 3 200 10 S330 17 400 7 V18 H0 Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
 .pc-main img, .pc-row img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.it-info { container-type: inline-size; position: relative; isolation: isolate; display: flex; flex: none; flex-direction: column; gap: 12px; min-width: 0; padding: 22px 20px 0; }
-.it-wave { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; max-width: none; height: 86px; object-fit: cover; object-position: 70% 100%; pointer-events: none; user-select: none; }
-.it-info h3.it-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 9.4cqi, 2.4rem); line-height: 1.1; letter-spacing: -.015em; white-space: nowrap; color: var(--ink); }
-/* Location attributes: one line, regular weight, thin separators, no pills. */
-.it-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: clamp(.6rem, 3.2cqi, .86rem); font-weight: 400; color: var(--ink); }
+.it-info { container-type: inline-size; display: flex; flex: none; flex-direction: column; gap: 8px; min-width: 0; padding: 16px var(--pad) 0; }
+.it-info h3.it-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 9.4cqi, 2.4rem); line-height: 1.1; letter-spacing: -.015em; white-space: nowrap; color: var(--acc); }
+/* Labels: itinerary colour for text, icons and thin separators. */
+.it-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: clamp(.6rem, 3.2cqi, .86rem); font-weight: 400; color: var(--acc); }
 .it-tags li { display: inline-flex; align-items: center; gap: .35em; padding: 0 .55em; white-space: nowrap; line-height: 1.2; }
 .it-tags li:first-child { padding-left: 0; }
 .it-tags li:last-child { padding-right: 0; }
-.it-tags li + li { border-left: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
-.it-tags svg { width: 1.45em; height: 1.45em; flex: none; color: var(--ink); }
-.it-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding-bottom: 18px; }
-.it-meta { flex: 1; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; padding-top: 0; font-size: clamp(.6rem, 3.5cqi, .95rem); font-weight: 400; color: var(--ink); }
+.it-tags li + li { border-left: 1px solid color-mix(in srgb, var(--acc) 40%, transparent); }
+.it-tags svg { width: 1.45em; height: 1.45em; flex: none; color: var(--acc); }
+/* Footer: flat solid colour, full card width, bottom corners rounded by the card itself. */
+.it-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px calc(var(--pad) * -1) 0; padding: 9px var(--pad); background: var(--acc); color: #fff; }
+.it-meta { flex: 1; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; font-size: clamp(.6rem, 3.5cqi, .95rem); font-weight: 400; color: #fff; }
 .it-meta .mi { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
-.it-meta .mi + .mi { padding-left: .8em; margin-left: .8em; border-left: 1px solid color-mix(in srgb, var(--stone) 45%, transparent); line-height: 1.2; }
-.it-meta .mi svg { width: 1.25em; height: 1.25em; flex: none; color: var(--ink); }
-.it-meta .star svg { color: #E0A21B; }
+.it-meta .mi + .mi { padding-left: .8em; margin-left: .8em; border-left: 1px solid rgba(255, 255, 255, .45); line-height: 1.2; }
+.it-meta .mi svg { width: 1.25em; height: 1.25em; flex: none; color: #fff; }
+.it-meta .star svg { color: #fff; }
 .it-meta .star b { font-weight: 700; }
-.it-arrow { flex: none; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: var(--acc); color: #fff; box-shadow: 0 4px 10px color-mix(in srgb, var(--acc) 38%, transparent); transition: transform .2s; }
-.it-arrow svg { width: 24px; height: 24px; }
+.it-arrow { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .8); color: #fff; transition: transform .2s; }
+.it-arrow svg { width: 18px; height: 18px; }
 .it-card:hover .it-arrow { transform: translateX(3px); }
-/* Phones/tablets: tighter spacing under the collage. */
+/* Phones/tablets: labels at ~14.5px wrap into balanced rows; cards use almost the full width. */
 @media (max-width: 899px) {
-  .it-info { gap: 6px; padding-top: 14px; }
-  /* Category labels: 14.5px, regular, icons 16px; wrap into balanced rows instead of squeezing onto one line. */
   .it-tags { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; font-size: .905rem; line-height: 1.25; }
-  .it-tags li, .it-tags li:first-child, .it-tags li:last-child { padding: 0; gap: 7px; white-space: nowrap; border-left: 0; }
+  .it-tags li, .it-tags li + li, .it-tags li:first-child, .it-tags li:last-child { padding: 0; gap: 7px; white-space: nowrap; border-left: 0; }
   .it-tags svg { width: 16px; height: 16px; }
-  /* Bottom row sits on the wave: tighter item spacing, slightly smaller arrow. */
-  .it-bottom { margin-top: 10px; padding-bottom: 16px; gap: 8px; }
+  .it-bottom { gap: 8px; }
   .it-meta .mi + .mi { padding-left: .6em; margin-left: .6em; }
-  .it-arrow { width: 44px; height: 44px; }
-  .it-arrow svg { width: 21px; height: 21px; }
-  .it-wave { height: 76px; opacity: .92; }
-  /* Cards use almost the full width on phones/tablets (8px page margin instead of 20px). */
   .it-list { margin-inline: -12px; }
 }
 @media (min-width: 900px) {
@@ -413,11 +403,10 @@ body.wwi-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .it-card, .it-arrow { transition: none !important; } .it-card:hover { transform: none; } }
 @media (max-width: 379px) {
-  .it-info { padding-inline: 14px; }
+  .it-card { --pad: 14px; }
   .it-tags { font-size: .875rem; column-gap: 14px; }
   .it-bottom { gap: 6px; }
-  .it-arrow { width: 42px; height: 42px; }
-  .it-arrow svg { width: 20px; height: 20px; }
+  .it-arrow { width: 32px; height: 32px; }
 }
 
 /* Phone hero: tighter top, compact content, more room for the photo (and the CTA sits low). */
