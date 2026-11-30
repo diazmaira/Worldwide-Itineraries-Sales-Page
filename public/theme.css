@@ -356,50 +356,46 @@ body.wwi-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .wwi-overlay, .wwi-drawer, .wwi-toast { transition: none; } }
 
-/* Homepage itinerary cards: flat and minimal. Photo collage, a straight edge, cream content, and a solid footer in the itinerary colour.
-   --acc is each itinerary's own colour; --acc-ink is the same hue slightly deepened so text and the white footer text stay readable. */
+/* Homepage itinerary cards: flat, minimal. One shared structure (photo collage, title and labels on cream, solid-colour footer);
+   the itinerary colour (--acc) is the only thing that changes between cards. */
 .it-list { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 22px; margin: clamp(28px, 5vw, 44px) 0 0; }
-/* Itinerary card: cream, no coloured border, soft shadow. On phones each card is ~68% of the viewport height. */
-.it-card { --card-bg: #FBF5EA; --stone: #9A7257; --ink: #19463E; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.it-card { --card-bg: #FBF5EA; --pad: 20px; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .it-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(23, 63, 58, .17); }
 .it-card:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-/* Collage: one large photo over three smaller ones; photos keep their proportions (cover crop only). */
+/* Collage: one large photo over three smaller ones, square 1px seams, straight bottom edge. */
 .pc { display: grid; grid-template-rows: auto auto; gap: 1px; padding: 8px 8px 0; }
 .pc-main, .pc-row > div { position: relative; overflow: hidden; border-radius: 0; background: color-mix(in srgb, var(--acc) 22%, #fff); }
-/* One unified photo block: round only the four outer corners; square, 1px seams inside. */
 .pc-main { aspect-ratio: 2.46 / 1; border-radius: 18px 18px 0 0; }
-.pc-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; min-height: 0; }
+.pc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; min-height: 0; }
 .pc-row > div { aspect-ratio: 1 / 1; }
 .pc-main img, .pc-row img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.it-card:hover .it-arrow { transform: translateX(3px); }
-.it-card { --acc-ink: color-mix(in srgb, var(--acc) 80%, #1b1b1b); --pad: 20px; }
-.it-info { container-type: inline-size; display: flex; flex: none; flex-direction: column; gap: 10px; min-width: 0; padding: 18px var(--pad) 0; }
-.it-info h3.it-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 9.4cqi, 2.4rem); line-height: 1.1; letter-spacing: -.015em; white-space: nowrap; color: var(--acc-ink); }
-/* Location labels: accent colour for text, icons and thin separators; regular weight, no pills. */
-.it-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: clamp(.6rem, 3.2cqi, .86rem); font-weight: 400; color: var(--acc-ink); }
+.it-info { container-type: inline-size; display: flex; flex: none; flex-direction: column; gap: 8px; min-width: 0; padding: 16px var(--pad) 0; }
+.it-info h3.it-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 9.4cqi, 2.4rem); line-height: 1.1; letter-spacing: -.015em; white-space: nowrap; color: var(--acc); }
+/* Labels: itinerary colour for text, icons and thin separators. */
+.it-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: clamp(.6rem, 3.2cqi, .86rem); font-weight: 400; color: var(--acc); }
 .it-tags li { display: inline-flex; align-items: center; gap: .35em; padding: 0 .55em; white-space: nowrap; line-height: 1.2; }
 .it-tags li:first-child { padding-left: 0; }
 .it-tags li:last-child { padding-right: 0; }
-.it-tags li + li { border-left: 1px solid color-mix(in srgb, var(--acc-ink) 35%, transparent); }
-.it-tags svg { width: 1.45em; height: 1.45em; flex: none; color: var(--acc-ink); }
-/* Footer: flat, solid, full card width (bleeds through the content padding); the card's rounded corners clip it. */
-.it-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px calc(var(--pad) * -1) 0; padding: 10px var(--pad); background: var(--acc-ink); color: #fff; }
+.it-tags li + li { border-left: 1px solid color-mix(in srgb, var(--acc) 40%, transparent); }
+.it-tags svg { width: 1.45em; height: 1.45em; flex: none; color: var(--acc); }
+/* Footer: flat solid colour, full card width, bottom corners rounded by the card itself. */
+.it-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px calc(var(--pad) * -1) 0; padding: 9px var(--pad); background: var(--acc); color: #fff; }
 .it-meta { flex: 1; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; font-size: clamp(.6rem, 3.5cqi, .95rem); font-weight: 400; color: #fff; }
 .it-meta .mi { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
-.it-meta .mi + .mi { padding-left: .7em; margin-left: .7em; border-left: 1px solid rgba(255, 255, 255, .4); line-height: 1.2; }
+.it-meta .mi + .mi { padding-left: .8em; margin-left: .8em; border-left: 1px solid rgba(255, 255, 255, .45); line-height: 1.2; }
 .it-meta .mi svg { width: 1.25em; height: 1.25em; flex: none; color: #fff; }
+.it-meta .star svg { color: #fff; }
 .it-meta .star b { font-weight: 700; }
-.it-arrow { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid #fff; background: transparent; color: #fff; transition: transform .2s; }
+.it-arrow { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .8); color: #fff; transition: transform .2s; }
 .it-arrow svg { width: 18px; height: 18px; }
 .it-card:hover .it-arrow { transform: translateX(3px); }
-/* Phones/tablets: labels wrap into balanced rows (about 14.5px, 16px icons), no separators. */
+/* Phones/tablets: labels at ~14.5px wrap into balanced rows; cards use almost the full width. */
 @media (max-width: 899px) {
-  .it-info { gap: 8px; padding-top: 14px; }
   .it-tags { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; font-size: .905rem; line-height: 1.25; }
-  .it-tags li, .it-tags li:first-child, .it-tags li:last-child { padding: 0; gap: 7px; white-space: nowrap; border-left: 0; }
+  .it-tags li, .it-tags li + li, .it-tags li:first-child, .it-tags li:last-child { padding: 0; gap: 7px; white-space: nowrap; border-left: 0; }
   .it-tags svg { width: 16px; height: 16px; }
-  .it-bottom { margin-top: 8px; gap: 8px; }
-  /* Cards use almost the full width on phones/tablets (8px page margin instead of 20px). */
+  .it-bottom { gap: 8px; }
+  .it-meta .mi + .mi { padding-left: .6em; margin-left: .6em; }
   .it-list { margin-inline: -12px; }
 }
 @media (min-width: 900px) {
@@ -411,7 +407,6 @@ body.wwi-lock { overflow: hidden; }
   .it-tags { font-size: .875rem; column-gap: 14px; }
   .it-bottom { gap: 6px; }
   .it-arrow { width: 32px; height: 32px; }
-  .it-arrow svg { width: 16px; height: 16px; }
 }
 
 /* Phone hero: tighter top, compact content, more room for the photo (and the CTA sits low). */
