@@ -30,6 +30,14 @@ Project: Fuerteventura Itineraries (sells 3 self-guided itineraries, 8 EUR each)
 - No planning prose for simple tasks. Stop when the task is done.
 - Final summary: max 3 bullets. Report known risks without investigating or fixing them.
 
+## Documentation maintenance
+- Keep docs concise and consistent with the actual implementation.
+- Update only the relevant doc, and only for significant changes: approved architectural, coding and design decisions, milestones.
+- Do not document temporary experiments or minor changes.
+- Never duplicate information across docs; each fact lives in one file.
+- Remove outdated information instead of adding historical notes.
+- Do not scan the repository just to update docs; use what the task already touched.
+
 ## Context management
 - Keep this file short.
 - Update `docs/` only when a significant technical decision or milestone changes.
