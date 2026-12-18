@@ -87,6 +87,12 @@
   .co-item dt { grid-column: 2; font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .co-item dd { grid-column: 2; margin: 2px 0 0; font-size: .96rem; font-weight: 600; line-height: 1.3; color: var(--forest); overflow-wrap: anywhere; }
   .co-item dd.soft { font-size: .88rem; font-weight: 400; color: var(--muted); }
+  .co-week { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .co-week li { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--id) 14%, #fff); color: var(--forest); }
+  .co-week li.no { background: transparent; color: var(--muted); font-weight: 400; text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
+  .co-why { grid-column: 2; margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .co-why summary { cursor: pointer; font-weight: 600; color: var(--forest); }
+  .co-why p { margin: 6px 0 0; line-height: 1.45; }
   .co-sep { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
   .co-sep + .co-sep { padding-top: 12px; padding-bottom: 12px; }
   @media (min-width: 700px) { .co-glance { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -427,7 +433,12 @@
   (main.extra || []).forEach((x) => {
     if (!x.value) return;
     if (x.label === 'Offline') group(item('download', 'Offline-ready PDF', 'Works without an internet connection', 'soft'), 'co-sep');
-    else group(item('calendar', esc(x.label), esc(x.value)), 'co-sep');
+    else if (x.days) {
+      const dn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      group(item('calendar', esc(x.label), esc(x.value),
+        '', '<ul class="co-week" aria-label="Best days to go">' + dn.map((d, i) => '<li class="' + (x.days[i] ? 'yes' : 'no') + '">' + d + '</li>').join('') + '</ul>' +
+        (x.why ? '<details class="co-why"><summary>Why?</summary><p>' + esc(x.why) + '</p></details>' : '')), 'co-sep');
+    } else group(item('calendar', esc(x.label), esc(x.value)), 'co-sep');
   });
   /* 05 Recommended for: same tag design as What you’ll see. */
   if (audLis.length) {
