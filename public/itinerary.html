@@ -188,6 +188,12 @@
   .co-card .co-sel { min-height: 34px; padding: 4px 12px; font-size: .8rem; gap: 5px; }
   .co-card .co-sel.is-on { background: color-mix(in srgb, var(--acc) 14%, #fff); color: #19463E; box-shadow: inset 0 0 0 1.5px var(--acc); }
 
+  /* With at least one itinerary selected: tinted bar + gently pulsing button. */
+  .co-bar { transition: background-color .3s, border-color .3s; }
+  .co-bar.is-ready { background: color-mix(in srgb, var(--id) 16%, var(--cream)); border-top-color: var(--id); box-shadow: 0 -6px 18px color-mix(in srgb, var(--id) 22%, transparent); }
+  .co-bar.is-ready .btn { animation: co-pulse 2s ease-out infinite; }
+  @keyframes co-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--id) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .co-bar.is-ready .btn { animation: none; } }
   .co-bar .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
 
   @media (max-width: 379px) { .co-perks li { white-space: normal; } .co-perks { font-size: .76rem; } .co-tags.co-tags-rec li { padding: 3px 7px 3px 6px; font-size: .67rem; gap: 4px; } .co-tags-rec svg { width: 12px; height: 12px; } .co-tags-rec { gap: 5px; } }
@@ -594,6 +600,7 @@
     const sel = WWI.get();
     const ids = sel;
     $('bar-pay').disabled = !ids.length;
+    $('bar').classList.toggle('is-ready', ids.length > 0);
     $('bar-total').textContent = euro(WWI.total(ids));
     const mainAdded = sel.includes(main.id);
     setSel($('add-main'), mainAdded, 'Add to my itineraries', 'Added to my itineraries');
