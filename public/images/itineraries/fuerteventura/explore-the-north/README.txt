@@ -1,6 +1,6 @@
 Explore the North - photo gallery (shown on itinerary.html?item=north)
 
-Replace img1.jpg ... img10.jpg with your own photos. Keep the same file names.
+Replace img1.jpg ... img5.jpg (add img6.jpg... and raise `count` in itineraries-data.js to show more) with your own photos. Keep the same file names.
 The files that exist are shown, in order. If a file is missing, it is skipped; with none, the gallery is hidden.
 
 Format: JPG (photos compress much smaller than PNG; use PNG only for graphics/transparency).
