@@ -33,7 +33,7 @@
       subtitle: 'Coast, volcanoes & hidden corners',
       tagline: 'A day of dunes, volcanoes, fishing villages and ocean views.',
       theme: { label: 'Coast & Volcano', color: '#269F9D', sand: '#E7D9BF' },
-      gallery: { folder: 'images/itineraries/fuerteventura/explore-the-north/', count: 10 },
+      gallery: { folder: 'images/itineraries/fuerteventura/explore-the-north/', count: 5 },
       location: 'Fuerteventura North', duration: '6 hours', distance: '≈ 50 km by car', stops: 5, transport: 'Car required',
       budget: { title: 'Estimated budget', rows: [['Car rental', '€40'], ['Fuel', '€20'], ['Food & drinks (optional)', '€25/person']], withFood: '€110', popNote: 'Approximate costs. Food and drinks are optional.', label: 'Estimated transport budget', amount: '€60', unit: 'For 2 people · 1 day', breakdown: ['Car rental (1 day): approximately €40', 'Fuel for the day: approximately €20', 'Food and drinks: approximately €25 per person, optional, at one of our recommended places'], note: 'The estimated €60 transport budget covers car rental and fuel for two people. Food and drinks are not included.', total: 'Estimated total including food for two people: approximately €110.' },
       extra: [{ label: 'Offline', value: 'Downloadable PDF that works without signal' }],
