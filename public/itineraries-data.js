@@ -16,7 +16,7 @@
    video: paste a YouTube, Vimeo or .mp4 link to show the promo video; '' shows the placeholder. */
 (function (w) {
   /* The same "What's included" list is shown on every itinerary page. */
-  const INCLUDES = ['Your digital self-guided itinerary, delivered by email with a private link (valid for 30 days)', 'A selected route with 5 stops and suggested timings', 'Stop locations with Google Maps links and a sketch map', 'What to do at each stop, with local tips', 'A read-aloud option for each stop', 'Practical tips and an estimated budget', 'A PDF you can save for offline use'];
+  const INCLUDES = ['Your digital self-guided itinerary, delivered by email with a private link (valid for 30 days)', 'A selected route with 5 stops and suggested timings', 'Stop locations with Google Maps links and a sketch map', 'What to do at each stop, with local tips', 'An audio guide for each stop', 'Practical tips and an estimated budget', 'A PDF you can save for offline use'];
   /* Category colour system. Brand green is reserved for the Add / Added buttons; these colours only identify itineraries. */
   w.WWI_CATEGORIES = {
     ocean:  { label: 'Ocean & Coast',        color: '#1976D2' },
@@ -41,14 +41,14 @@
       includes: INCLUDES,
       beforeYouGo: ['Download Google Maps for offline use', 'Bring enough drinking water', 'Wear comfortable walking shoes', 'Bring swimwear and a towel', 'Bring a camera and spare batteries', 'Respect nature and stay on the marked paths'],
       overview: ['A full day through the north of the island, from golden dunes and volcanic landscapes to coastal viewpoints and a local lunch stop. Every stop comes with timing, parking and a Google Maps link.'] },
-    { id: 'rural', destination: 'Fuerteventura', highlights: ['Villaverde', 'La Oliva', 'Tefía'], name: 'The Rural Heart', price: 8,
+    { id: 'rural', destination: 'Fuerteventura', highlights: ['Windmills', 'Village life', 'History', 'Rural heritage', 'Quiet landscapes', 'Sunset'], name: 'The Rural Heart', price: 8,
       category: 'rural',
       blurb: "Leave the coast behind and drive through the villages, valleys and hills of the island's interior.",
       cover: 'images/cover-rural.jpg', video: '',
       place: 'Fuerteventura · Canary Islands', theme: { label: 'Rural & Heritage', color: '#C2613F', sand: '#EAD7C0' }, audience: ['Culture lovers', 'Couples', 'Slow travellers'],
-      location: 'Interior of Fuerteventura', duration: '1 full day', distance: '≈ 60 km by car', stops: 5, transport: 'Car required',
-      budget: { title: 'Estimated budget', rows: [['Car rental', '€40'], ['Fuel', '€20'], ['Ecomuseo de La Alcogida tickets', '€5/person']], popNote: 'Approximate costs. Food and drinks are not included.', label: 'Estimated budget', amount: '€70', unit: 'For 2 people · 1 day', breakdown: ['Car rental (1 day): approximately €40', 'Fuel for the day: approximately €20', 'Ecomuseo de La Alcogida tickets: €5 per person (€10)'], note: 'The estimated €70 covers car rental, fuel and tickets for two people. Food and drinks are not included.' },
-      extra: [{ label: 'Best days', value: 'Tuesday to Saturday' }, { label: 'Offline', value: 'Downloadable PDF that works without signal' }],
+      location: 'Interior of Fuerteventura', duration: '1 full day', distance: '≈ 100 km round trip by car', stops: 5, transport: 'Car required',
+      budget: { title: 'Estimated budget', rows: [['Car rental', '€40'], ['Fuel', '€20'], ['La Alcogida Ecomuseum tickets', '€10 (€5/person)'], ['La Cilla entrance', '€3 (€1.50/person)'], ['Optional: coffee, orange juice and homemade cake', '≈ €8'], ['Optional: meal by the sea at Los Molinos', '≈ €20']], withFood: '€101', popNote: 'Approximate costs. The €73 covers car, fuel and tickets. Food is optional and not included in it; the total with food adds both optional meals.', label: 'Estimated budget', amount: '€73', unit: 'For 2 people · 1 day · round trip', breakdown: ['Car rental (1 day): approximately €40', 'Fuel for the day: approximately €20', 'La Alcogida Ecomuseum tickets: €5 per person (€10)', 'La Cilla entrance: €1.50 per person (€3)', 'Optional food: approximately €8 (coffee, juice and cake) and €20 (meal by the sea)'], note: 'The estimated €73 covers car rental, fuel and tickets for two people. Food is optional: about €28 more for both meals (€101 in total).' },
+      extra: [{ label: 'Best days', value: 'Tuesday to Saturday', days: [0, 1, 1, 1, 1, 1, 0], why: 'Some stops, like the old-houses museum, are only open Tuesday to Saturday (10:00–16:00). The local market takes place on Tuesdays and Fridays in the morning. Opening hours may change on public holidays.' }, { label: 'Offline', value: 'Downloadable PDF that works without signal' }],
       route: [{ label: 'Architecture', svg: '<path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/><path d="M3 20h18"/>' }, { label: 'Heritage', svg: '<path d="M7 21v-6M7 15c-3 0-4-3-4-5 2 0 4 1 4 5zM7 15c3 0 4-3 4-5-2 0-4 1-4 5z"/><path d="M17 21v-8M17 13c-3 0-5-3-5-6 3 0 5 2 5 6zM17 13c3 0 5-3 5-6-3 0-5 2-5 6z"/>' }, { label: 'Villages', svg: '<path d="M3 20h18"/><path d="M4.5 20v-8l5-4 5 4v8"/><path d="M16 20v-6h3.5v6"/>' }, { label: 'Landscapes', svg: '<path d="M2 19 9 6l4 7 3-4.5L22 19z"/>' }],
       gallery: { folder: 'images/itineraries/fuerteventura/the-rural-heart/', count: 10 },
       includes: INCLUDES,
