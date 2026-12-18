@@ -90,8 +90,7 @@
   .co-week { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
   .co-week li { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--id) 14%, #fff); color: var(--forest); }
   .co-week li.no { background: transparent; color: var(--muted); font-weight: 400; text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
-  .co-week li.mk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--id); }
-  .co-mk-note { grid-column: 2; margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+  .co-mk-note { grid-column: 2; margin: 8px 0 0; font-size: .86rem; font-weight: 600; color: var(--forest); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--id); }
   .co-why { grid-column: 2; margin-top: 8px; font-size: .86rem; color: var(--muted); }
   .co-why summary { cursor: pointer; font-weight: 600; color: var(--forest); }
   .co-why p { margin: 6px 0 0; line-height: 1.45; }
@@ -444,7 +443,7 @@
     else if (x.days) {
       const dn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       group(item('calendar', esc(x.label), esc(x.value),
-        '', '<ul class="co-week" aria-label="Best days to go">' + dn.map((d, i) => '<li class="' + (x.days[i] ? 'yes' : 'no') + ((x.market || []).includes(i) ? ' mk' : '') + '">' + d + '</li>').join('') + '</ul>' +
+        '', '<ul class="co-week" aria-label="Best days to go">' + dn.map((d, i) => '<li class="' + (x.days[i] ? 'yes' : 'no') + '">' + d + '</li>').join('') + '</ul>' +
         (x.marketNote ? '<p class="co-mk-note">' + esc(x.marketNote) + '</p>' : '') +
         (x.why ? '<details class="co-why"><summary>Why?</summary><p>' + esc(x.why) + '</p></details>' : '')), 'co-sep');
     } else group(item('calendar', esc(x.label), esc(x.value)), 'co-sep');
