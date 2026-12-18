@@ -90,6 +90,8 @@
   .co-week { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
   .co-week li { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--id) 14%, #fff); color: var(--forest); }
   .co-week li.no { background: transparent; color: var(--muted); font-weight: 400; text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
+  .co-week li.mk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--id); }
+  .co-mk-note { grid-column: 2; margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
   .co-why { grid-column: 2; margin-top: 8px; font-size: .86rem; color: var(--muted); }
   .co-why summary { cursor: pointer; font-weight: 600; color: var(--forest); }
   .co-why p { margin: 6px 0 0; line-height: 1.45; }
@@ -186,6 +188,12 @@
   .co-card .co-sel { min-height: 34px; padding: 4px 12px; font-size: .8rem; gap: 5px; }
   .co-card .co-sel.is-on { background: color-mix(in srgb, var(--acc) 14%, #fff); color: #19463E; box-shadow: inset 0 0 0 1.5px var(--acc); }
 
+  /* With at least one itinerary selected: tinted bar + gently pulsing button. */
+  .co-bar { transition: background-color .3s, border-color .3s; }
+  .co-bar.is-ready { background: color-mix(in srgb, var(--id) 16%, var(--cream)); border-top-color: var(--id); box-shadow: 0 -6px 18px color-mix(in srgb, var(--id) 22%, transparent); }
+  .co-bar.is-ready .btn { animation: co-pulse 2s ease-out infinite; }
+  @keyframes co-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--id) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .co-bar.is-ready .btn { animation: none; } }
   .co-bar .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
 
   @media (max-width: 379px) { .co-perks li { white-space: normal; } .co-perks { font-size: .76rem; } .co-tags.co-tags-rec li { padding: 3px 7px 3px 6px; font-size: .67rem; gap: 4px; } .co-tags-rec svg { width: 12px; height: 12px; } .co-tags-rec { gap: 5px; } }
@@ -436,7 +444,8 @@
     else if (x.days) {
       const dn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       group(item('calendar', esc(x.label), esc(x.value),
-        '', '<ul class="co-week" aria-label="Best days to go">' + dn.map((d, i) => '<li class="' + (x.days[i] ? 'yes' : 'no') + '">' + d + '</li>').join('') + '</ul>' +
+        '', '<ul class="co-week" aria-label="Best days to go">' + dn.map((d, i) => '<li class="' + (x.days[i] ? 'yes' : 'no') + ((x.market || []).includes(i) ? ' mk' : '') + '">' + d + '</li>').join('') + '</ul>' +
+        (x.marketNote ? '<p class="co-mk-note">' + esc(x.marketNote) + '</p>' : '') +
         (x.why ? '<details class="co-why"><summary>Why?</summary><p>' + esc(x.why) + '</p></details>' : '')), 'co-sep');
     } else group(item('calendar', esc(x.label), esc(x.value)), 'co-sep');
   });
@@ -591,6 +600,7 @@
     const sel = WWI.get();
     const ids = sel;
     $('bar-pay').disabled = !ids.length;
+    $('bar').classList.toggle('is-ready', ids.length > 0);
     $('bar-total').textContent = euro(WWI.total(ids));
     const mainAdded = sel.includes(main.id);
     setSel($('add-main'), mainAdded, 'Add to my itineraries', 'Added to my itineraries');
