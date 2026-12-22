@@ -405,6 +405,13 @@ body.wwi-lock { overflow: hidden; }
   .it-tags svg { width: 15px; height: 15px; }
   .it-list { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 }
+.it-card.is-soon { cursor: default; }
+.it-card.is-soon:hover { transform: none; box-shadow: var(--shadow-card); }
+.it-card.is-soon .pc img { filter: saturate(.7); opacity: .9; }
+.it-card.is-soon .it-meta { justify-content: center; }
+.soon-badge { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+@media (min-width: 900px) { .it-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .it-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
 @media (prefers-reduced-motion: reduce) { .it-card, .it-arrow { transition: none !important; } .it-card:hover { transform: none; } }
 @media (max-width: 379px) {
   .it-card { --pad: 14px; }
