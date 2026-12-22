@@ -408,6 +408,11 @@ body.wwi-lock { overflow: hidden; }
 .it-card.is-soon { cursor: default; }
 .it-card.is-soon:hover { transform: none; box-shadow: var(--shadow-card); }
 .it-card.is-soon .pc img { filter: saturate(.7); opacity: .9; }
+/* Local Markets: photos are all produce, so separate them clearly and keep their colour. */
+.it-card[data-item="markets"] .pc img { filter: none; opacity: 1; }
+.it-card[data-item="markets"] .pc, .it-card[data-item="markets"] .pc-row { gap: 5px; }
+.it-card[data-item="markets"] .pc-main, .it-card[data-item="markets"] .pc-row > div { border-radius: 8px; }
+.it-card[data-item="markets"] .pc-main { border-radius: 18px 18px 8px 8px; }
 .it-card.is-soon .it-meta { justify-content: center; }
 .soon-badge { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
 @media (min-width: 900px) { .it-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
