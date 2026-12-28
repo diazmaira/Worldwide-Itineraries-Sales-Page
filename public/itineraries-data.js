@@ -54,7 +54,7 @@
       includes: INCLUDES,
       beforeYouGo: ['Water and snacks', 'Sun hat and sunscreen', 'A light jacket for the wind', 'Cash for small shops', 'Phone charger for the car', 'Walking shoes for the cliffs'],
       overview: ["Leave the coast behind and drive through the villages, valleys and hills of the island's interior. Expect quiet viewpoints, traditional food and the slower side of Fuerteventura, away from the crowds."] },
-    { id: 'windmills', destination: 'Fuerteventura', highlights: ['Traditional windmills', 'Photo stops', 'Small villages'], name: 'Spot the Windmills', price: 8,
+    { id: 'windmills', soon: true, destination: 'Fuerteventura', highlights: ['Traditional windmills', 'Photo stops', 'Small villages'], name: 'Spot the Windmills', price: 8,
       category: 'scenic',
       blurb: "Follow the traditional windmills that mark the island's landscape and learn the story behind them.",
       cover: 'images/cover-windmills.jpg', video: '',
