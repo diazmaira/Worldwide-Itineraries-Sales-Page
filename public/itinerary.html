@@ -307,7 +307,7 @@
   /* Which itinerary this page shows (itinerary.html?item=rural). Unknown or missing: the first one. */
   const wanted = new URLSearchParams(location.search).get('item');
   const main = ITEMS.find((i) => i.id === wanted) || ITEMS[0];
-  const others = ITEMS.filter((i) => i.id !== main.id);
+  const others = ITEMS.filter((i) => i.id !== main.id && !i.soon); // 'soon' items can't be bought yet
 
   /* ---- 1. Hero ---- */
   document.title = main.name + ' | Fuerteventura Itineraries';
